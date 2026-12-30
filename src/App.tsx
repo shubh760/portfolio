@@ -1,45 +1,74 @@
-import React, { useState } from 'react';
-import SpotlightBackground from './components/SpotlightBackground';
+import { useCallback, useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import StatsTicker from './components/StatsTicker';
-import CaseStudies from './components/CaseStudies';
-import TechMastery from './components/TechMastery';
-import StabilityLab from './components/StabilityLab';
-import AppReviewsParody from './components/AppReviewsParody';
+import ManifestoBand from './components/ManifestoBand';
+import SelectedOperations from './components/SelectedOperations';
+import Capabilities from './components/Capabilities';
+import CareerLedger from './components/CareerLedger';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
-import CmdKModal from './components/CmdKModal';
+import CaseDossierDialog from './components/CaseDossierDialog';
+import CmdKDialog from './components/CmdKDialog';
 
 export default function App() {
-  const [activeApp, setActiveApp] = useState(0);
-  const [cmdKOpen, setCmdKOpen] = useState(false);
+  const [activeCase, setActiveCase] = useState(0);
+  const [dossier, setDossier] = useState<number | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const openPalette = useCallback(() => setPaletteOpen(true), []);
+  const closePalette = useCallback(() => setPaletteOpen(false), []);
+  const closeDossier = useCallback(() => setDossier(null), []);
+
+  const jumpTo = useCallback((id: string) => {
+    setPaletteOpen(false);
+    setDossier(null);
+    // Let the dialogs close and hand focus back before moving the page.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView()),
+    );
+  }, []);
+
+  const openFromPalette = useCallback((index: number) => {
+    setPaletteOpen(false);
+    setDossier(index);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#05070d] text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] selection:bg-cyan-500/30 selection:text-cyan-200 relative overflow-x-hidden">
-      
-      {/* Background Spotlight Glow & Scroll Parallax Orbs */}
-      <SpotlightBackground />
-
-      {/* Header Navigation */}
-      <Navbar onOpenCmdK={() => setCmdKOpen(true)} />
-
-      {/* Main Sections */}
-      <main className="relative z-10">
-        <Hero activeApp={activeApp} setActiveApp={setActiveApp} onOpenCmdK={() => setCmdKOpen(true)} />
-        <StatsTicker />
-        <CaseStudies setActiveApp={setActiveApp} />
-        <TechMastery />
-        <StabilityLab />
-        <AppReviewsParody />
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Navbar onOpenPalette={openPalette} />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <ManifestoBand />
+        <SelectedOperations active={activeCase} onActiveChange={setActiveCase} onOpen={setDossier} />
+        <Capabilities />
+        <CareerLedger onOpen={setDossier} />
         <ContactSection />
       </main>
+      <Footer onOpenPalette={openPalette} />
 
-      {/* Footer */}
-      <Footer onOpenTerminal={() => setCmdKOpen(true)} />
-
-      {/* Command Palette Modal (Cmd + K) */}
-      <CmdKModal isOpen={cmdKOpen} onClose={() => setCmdKOpen(false)} />
-    </div>
+      {/* Palette first: its effect must close it before the dossier opens,
+          so focus returns to the right place afterwards. */}
+      <CmdKDialog
+        open={paletteOpen}
+        onClose={closePalette}
+        onJump={jumpTo}
+        onOpenCase={openFromPalette}
+      />
+      <CaseDossierDialog index={dossier} onChange={setDossier} onClose={closeDossier} />
+    </>
   );
 }
