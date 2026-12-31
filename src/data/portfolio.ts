@@ -42,7 +42,8 @@ export const profile = {
   },
 } as const;
 
-export const resumeMailto = `mailto:${profile.email}?subject=${encodeURIComponent('Resume request')}`;
+export const resumeUrl = '/Shubham_Dutta_Flutter_Developer_Resume_2026.pdf';
+export const resumeFilename = 'Shubham_Dutta_Flutter_Developer_Resume_2026.pdf';
 
 export const navLinks = [
   { id: 'work', label: 'Work' },

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Search } from 'lucide-react';
-import { caseStudies, navLinks, profile, resumeMailto } from '../data/portfolio';
+import { caseStudies, navLinks, profile, resumeFilename, resumeUrl } from '../data/portfolio';
 import { useCopy } from '../utils/useCopy';
 import { useModal } from '../utils/useModal';
 
@@ -19,8 +19,13 @@ interface Command {
 }
 
 const emailHint = { idle: profile.email, copied: 'Copied', failed: 'Copy blocked by the browser' };
-const openResumeRequest = () => {
-  window.location.assign(resumeMailto);
+const downloadResume = () => {
+  const link = document.createElement('a');
+  link.href = resumeUrl;
+  link.download = resumeFilename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 };
 
 function Palette({ onClose, onJump, onOpenCase }: PaletteActions) {
@@ -53,11 +58,11 @@ function Palette({ onClose, onJump, onOpenCase }: PaletteActions) {
     { id: 'copy-email', label: 'Copy email', hint: emailHint[state], run: copy },
     {
       id: 'resume',
-      label: 'Request resume',
-      hint: 'Opens your mail app',
+      label: 'Download resume',
+      hint: 'PDF',
       run: () => {
         onClose();
-        openResumeRequest();
+        downloadResume();
       },
     },
   ];

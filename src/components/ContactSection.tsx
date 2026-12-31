@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { profile, resumeMailto } from '../data/portfolio';
+import { profile, resumeFilename, resumeUrl } from '../data/portfolio';
 import { useCopy } from '../utils/useCopy';
 
 const copyLabel = { idle: 'Copy address', copied: 'Copied', failed: 'Copy blocked, select it instead' };
@@ -54,7 +54,9 @@ export default function ContactSection() {
               </li>
               <li>
                 <span>Resume</span>
-                <a href={resumeMailto}>Request by email</a>
+                <a href={resumeUrl} download={resumeFilename}>
+                  Download PDF
+                </a>
               </li>
             </ul>
           </div>
