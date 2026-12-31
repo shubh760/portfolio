@@ -2035,7 +2035,7 @@ main:focus {
   padding-block: calc(var(--section) * 1.25) var(--section);
 }
 
-.closer span {
+.closer > span {
   display: block;
 }
 
