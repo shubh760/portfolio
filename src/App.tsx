@@ -26,7 +26,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const openPalette = useCallback(() => setPaletteOpen(true), []);
   const closePalette = useCallback(() => setPaletteOpen(false), []);
   const closeDossier = useCallback(() => setDossier(null), []);
 
@@ -49,7 +48,7 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Navbar onOpenPalette={openPalette} />
+      <Navbar />
       <main id="main" tabIndex={-1}>
         <Hero />
         <ManifestoBand />
@@ -58,7 +57,7 @@ export default function App() {
         <CareerLedger onOpen={setDossier} />
         <ContactSection />
       </main>
-      <Footer onOpenPalette={openPalette} />
+      <Footer />
 
       {/* Palette first: its effect must close it before the dossier opens,
           so focus returns to the right place afterwards. */}

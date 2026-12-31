@@ -1,14 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { navLinks, profile } from '../data/portfolio';
-import { shortcutLabel } from '../utils/shortcut';
 import { useModal } from '../utils/useModal';
 
-interface NavbarProps {
-  onOpenPalette: () => void;
-}
-
-export default function Navbar({ onOpenPalette }: NavbarProps) {
+export default function Navbar() {
   const [current, setCurrent] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const { ref: menuRef, onPointerDown, onPointerUp } = useModal(menuOpen);
@@ -57,14 +52,6 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
         </nav>
 
         <div className="site-header-tools">
-          <button
-            type="button"
-            className="key-pill"
-            onClick={onOpenPalette}
-            aria-label="Open command palette"
-          >
-            {shortcutLabel}
-          </button>
           <button
             type="button"
             className="icon-button menu-trigger"

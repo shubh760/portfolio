@@ -46,9 +46,9 @@ export const resumeUrl = '/Shubham_Dutta_Flutter_Developer_Resume_2026.pdf';
 export const resumeFilename = 'Shubham_Dutta_Flutter_Developer_Resume_2026.pdf';
 
 export const navLinks = [
+  { id: 'doctrine', label: 'About' },
   { id: 'work', label: 'Work' },
   { id: 'capabilities', label: 'Specs' },
-  { id: 'doctrine', label: 'About' },
   { id: 'record', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ] as const;

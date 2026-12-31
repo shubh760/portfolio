@@ -237,24 +237,6 @@ main:focus {
   gap: 0.25rem;
 }
 
-.key-pill {
-  display: none;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--control-line);
-  border-radius: 999px;
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  transition: border-color 0.2s;
-}
-
-.footer-cmd {
-  display: none;
-}
-
-.key-pill:hover {
-  border-color: var(--ink);
-}
-
 .menu-trigger {
   margin-right: -0.75rem;
 }
@@ -262,11 +244,6 @@ main:focus {
 @media (min-width: 48rem) {
   .site-nav {
     display: flex;
-  }
-
-  .key-pill,
-  .footer-cmd {
-    display: inline-flex;
   }
 
   .menu-trigger {
