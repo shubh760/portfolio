@@ -31,16 +31,10 @@ function Palette({ onClose, onJump, onOpenCase }: PaletteActions) {
   const commands: Command[] = [
     ...navLinks.map((link) => ({
       id: `go-${link.id}`,
-      label: link.label,
+      label: link.id === 'capabilities' ? 'Technical specifications' : link.label,
       hint: 'Go to section',
       run: () => onJump(link.id),
     })),
-    {
-      id: 'go-capabilities',
-      label: 'Technical specifications',
-      hint: 'Go to section',
-      run: () => onJump('capabilities'),
-    },
     ...caseStudies.map((study, index) => ({
       id: `case-open-${study.id}`,
       label: study.name,

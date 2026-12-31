@@ -46,6 +46,7 @@ export const resumeMailto = `mailto:${profile.email}?subject=${encodeURIComponen
 
 export const navLinks = [
   { id: 'work', label: 'Work' },
+  { id: 'capabilities', label: 'Specs' },
   { id: 'doctrine', label: 'Doctrine' },
   { id: 'record', label: 'Record' },
   { id: 'contact', label: 'Contact' },
@@ -63,7 +64,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'magiquip',
     index: '01',
     name: 'Magiquip',
-    company: 'Magiquip (Owner)',
+    company: 'Magiquip',
     role: 'Founder & Owner',
     period: 'Current',
     domain: 'Mobile release management and binary distribution platform',

@@ -24,7 +24,7 @@ export default function Footer({ onOpenPalette }: FooterProps) {
           <li>
             <a href={profile.phoneHref}>Phone</a>
           </li>
-          <li>
+          <li className="footer-cmd">
             <button type="button" onClick={onOpenPalette}>
               Commands {shortcutLabel}
             </button>

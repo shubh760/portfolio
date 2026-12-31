@@ -13,14 +13,19 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { ref: menuRef, onPointerDown, onPointerUp } = useModal(menuOpen);
 
-  // The section crossing the middle of the viewport is the current one.
+  // Track intersecting sections and highlight the topmost visible one in page order,
+  // so Specs cleanly takes over from Work even while #capabilities overlaps #work's curtain.
   useEffect(() => {
+    const order = ['doctrine', 'work', 'capabilities', 'record', 'contact'];
+    const visible = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const { id } = entry.target;
-          setCurrent((prev) => (entry.isIntersecting ? id : prev === id ? '' : prev));
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
         }
+        const active = [...order].reverse().find((id) => visible.has(id)) ?? '';
+        setCurrent(active);
       },
       { rootMargin: '-50% 0px -50% 0px' },
     );
