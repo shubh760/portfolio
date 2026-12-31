@@ -10,7 +10,7 @@ export default function CareerLedger({ onOpen }: CareerLedgerProps) {
     <section id="record" className="record" aria-labelledby="record-title">
       <div className="shell">
         <h2 id="record-title" className="section-title">
-          Record<span className="signal-text">.</span>
+          Experience<span className="signal-text">.</span>
         </h2>
 
         <div className="ledger">
@@ -44,10 +44,10 @@ export default function CareerLedger({ onOpen }: CareerLedgerProps) {
                   type="button"
                   className="text-link"
                   aria-haspopup="dialog"
-                  aria-label={`Open dossier: ${study.name}`}
+                  aria-label={`View case study: ${study.name}`}
                   onClick={() => onOpen(caseStudies.indexOf(study))}
                 >
-                  Open dossier
+                  View case study
                 </button>
               </div>
             </details>

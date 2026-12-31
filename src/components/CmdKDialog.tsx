@@ -38,7 +38,7 @@ function Palette({ onClose, onJump, onOpenCase }: PaletteActions) {
     ...caseStudies.map((study, index) => ({
       id: `case-open-${study.id}`,
       label: study.name,
-      hint: `Dossier ${study.index}`,
+      hint: `Case study ${study.index}`,
       run: () => onOpenCase(index),
     })),
     {

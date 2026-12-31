@@ -57,7 +57,7 @@ export default function CaseDossierDialog({ index, onChange, onClose }: CaseDoss
               <button
                 type="button"
                 className="icon-button"
-                aria-label="Close dossier"
+                aria-label="Close case study"
                 onClick={() => ref.current?.close()}
               >
                 <X size={20} strokeWidth={1.5} aria-hidden="true" />

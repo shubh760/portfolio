@@ -158,7 +158,7 @@ export default function SelectedOperations({
             aria-haspopup="dialog"
             onClick={() => onOpen(active)}
           >
-            Open dossier
+            View case study
           </button>
           {current.url && (
             <a className="m-ext-link" href={current.url} target="_blank" rel="noreferrer">
@@ -269,10 +269,10 @@ export default function SelectedOperations({
               className="text-link case-open"
               tabIndex={interactive ? 0 : -1}
               aria-haspopup="dialog"
-              aria-label={`Open dossier: ${study.name}`}
+              aria-label={`View case study: ${study.name}`}
               onClick={() => onOpen(index)}
             >
-              Open dossier
+              View case study
               <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />
             </button>
             {study.url && (

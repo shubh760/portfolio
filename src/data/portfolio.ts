@@ -47,8 +47,8 @@ export const resumeMailto = `mailto:${profile.email}?subject=${encodeURIComponen
 export const navLinks = [
   { id: 'work', label: 'Work' },
   { id: 'capabilities', label: 'Specs' },
-  { id: 'doctrine', label: 'Doctrine' },
-  { id: 'record', label: 'Record' },
+  { id: 'doctrine', label: 'About' },
+  { id: 'record', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
