@@ -641,7 +641,7 @@ main:focus {
 @keyframes wheel-in-right {
   from {
     opacity: 0;
-    filter: blur(8px);
+    filter: blur(14px);
     transform: translate3d(55%, 10%, 0) rotateZ(7deg) scale(0.92);
   }
   to {
@@ -654,7 +654,7 @@ main:focus {
 @keyframes wheel-in-left {
   from {
     opacity: 0;
-    filter: blur(8px);
+    filter: blur(14px);
     transform: translate3d(-55%, 10%, 0) rotateZ(-7deg) scale(0.92);
   }
   to {
@@ -672,7 +672,7 @@ main:focus {
   }
   to {
     opacity: 0;
-    filter: blur(10px);
+    filter: blur(16px);
     transform: translate3d(-55%, 10%, 0) rotateZ(-7deg) scale(0.92);
   }
 }
@@ -685,7 +685,7 @@ main:focus {
   }
   to {
     opacity: 0;
-    filter: blur(10px);
+    filter: blur(16px);
     transform: translate3d(55%, 10%, 0) rotateZ(7deg) scale(0.92);
   }
 }
@@ -1782,17 +1782,38 @@ main:focus {
   padding-top: var(--section);
 }
 
+/* Liquid glass curtain: -webkit- MUST precede standard so LightningCSS keeps both. */
 .specs {
   background: linear-gradient(
     to bottom,
-    rgba(6, 6, 8, 0.72) 0%,
-    rgba(6, 6, 8, 0.84) 45%,
-    #000000 85%
+    rgba(20, 20, 24, 0.34) 0%,
+    rgba(10, 10, 13, 0.56) 40%,
+    rgba(4, 4, 6, 0.88) 76%,
+    #000000 96%
   );
-  backdrop-filter: blur(34px) saturate(140%);
-  -webkit-backdrop-filter: blur(34px) saturate(140%);
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 -24px 80px rgba(0, 0, 0, 0.85);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.14);
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 32px 72px -34px rgba(255, 255, 255, 0.14),
+    0 -28px 90px rgba(0, 0, 0, 0.82);
+}
+
+.specs::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 44%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 70% at 22% 0%, rgba(255, 255, 255, 0.11), transparent 65%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 42%);
+}
+
+.specs > .shell {
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
