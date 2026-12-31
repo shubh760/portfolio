@@ -26,9 +26,9 @@ export default function ContactSection() {
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="shell">
         <h2 id="contact-title" className="closer">
-          One problem.{' '}
+          Just a{' '}
           <span>
-            One architect<span className="signal-text">.</span>
+            text <span className="whitespace-nowrap">away<span className="signal-text">.</span></span>
           </span>
         </h2>
 
