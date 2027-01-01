@@ -732,9 +732,9 @@ main:focus {
 }
 
 .wheel-nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
 }
 
@@ -743,6 +743,7 @@ main:focus {
   align-items: center;
   gap: 0.25rem;
   margin-left: -0.75rem;
+  justify-self: start;
 }
 
 .wheel-arrows button:disabled {

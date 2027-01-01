@@ -399,8 +399,6 @@ export default function SelectedOperations({
                   </button>
                 ))}
               </div>
-
-              <p className="stage-note">Scroll or drag · sample screen data</p>
             </div>
           </div>
         </div>
